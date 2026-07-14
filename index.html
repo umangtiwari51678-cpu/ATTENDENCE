@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School ERP - Attendance</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">🏫</div>
+      <div>
+        <div class="brand-title"> ROYAL School ERP</div>
+        <div class="brand-sub">Attendance System (HTML/CSS/JS)</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="btnExport" class="btn btn-ghost" type="button" title="Export attendance to JSON">Export</button>
+      <button id="btnImport" class="btn btn-ghost" type="button" title="Import attendance from JSON">Import</button>
+      <button id="btnReset" class="btn btn-danger" type="button" title="Clear all saved data">Reset</button>
+      <input id="fileInput" type="file" accept="application/json" hidden />
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="card-title">1) Setup</h2>
+
+      <div class="grid grid-2">
+        <label class="field">
+          <span>Class</span>
+          <select id="classSelect" aria-label="Select class"></select>
+        </label>
+
+        <label class="field">
+          <span>Date</span>
+          <input id="dateInput" type="date" />
+        </label>
+      </div>
+
+      <div class="row actions-row">
+        <button id="btnLoadAttendance" class="btn" type="button">Load Attendance</button>
+        <div class="muted" id="attendanceStatus" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3 class="section-title">Add Students</h3>
+      <div class="grid grid-3">
+        <label class="field">
+          <span>Student Name</span>
+          <input id="studentName" type="text" placeholder="e.g., Rahul Sharma" maxlength="80" />
+        </label>
+        <label class="field">
+          <span>Roll No</span>
+          <input id="studentRoll" type="number" min="1" step="1" placeholder="e.g., 12" />
+        </label>
+        <div class="field field-help">
+          <span>&nbsp;</span>
+          <button id="btnAddStudent" class="btn btn-secondary" type="button">Add</button>
+        </div>
+      </div>
+
+      <div class="student-list-wrap">
+        <h3 class="section-title">Students</h3>
+        <div id="studentList" class="table" role="table" aria-label="Students table">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">2) Mark Attendance</h2>
+
+      <div class="table-actions">
+        <div class="row gap">
+          <button id="btnMarkAllPresent" class="btn btn-success" type="button">Mark All Present</button>
+          <button id="btnMarkAllAbsent" class="btn btn-danger" type="button">Mark All Absent</button>
+        </div>
+        <button id="btnSaveAttendance" class="btn" type="button">Save Attendance</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="attendanceTable" class="table" role="table" aria-label="Attendance table">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="divider"></div>
+
+      <h3 class="section-title">3) Reports</h3>
+      <div class="grid grid-2">
+        <div class="field">
+          <span>Report Type</span>
+          <select id="reportType" aria-label="Select report type">
+            <option value="studentSummary">Student-wise Summary</option>
+            <option value="dateSummary">Date-wise Summary</option>
+          </select>
+        </div>
+        <label class="field">
+          <span>Filter (optional)</span>
+          <select id="reportFilter">
+            <option value="all">All</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row actions-row">
+        <button id="btnGenerateReport" class="btn btn-secondary" type="button">Generate Report</button>
+      </div>
+
+      <div class="report" id="reportOutput" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="muted">Data is stored locally in your browser (localStorage).</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
